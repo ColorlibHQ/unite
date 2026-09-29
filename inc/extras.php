@@ -112,8 +112,6 @@ function unite_social(){
   $output = '<div id="social" class="social">';
   $output .= unite_social_item(unite_get_option('social_facebook'), 'Facebook', 'facebook');
   $output .= unite_social_item(unite_get_option('social_twitter'), 'Twitter', 'twitter');
-  // Google plus discontinued
-  //$output .= unite_social_item(unite_get_option('social_google'), 'Google Plus', 'google-plus');
   $output .= unite_social_item(unite_get_option('social_youtube'), 'YouTube', 'youtube');
   $output .= unite_social_item(unite_get_option('social_linkedin'), 'LinkedIn', 'linkedin');
   $output .= unite_social_item(unite_get_option('social_pinterest'), 'Pinterest', 'pinterest');
