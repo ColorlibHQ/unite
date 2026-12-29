@@ -23,11 +23,15 @@ class unite_popular_posts_widget extends WP_Widget {
 	 * How to display the widget on the screen.
 	 */
 	function widget( $args, $instance ) {
-		extract( $args );
-
 		/* Our variables from the widget settings. */
-		$number = $instance['number'];
-        $date_format = get_option('date_format');
+		$number      = isset( $instance['number'] ) ? max( 1, absint( $instance['number'] ) ) : 3;
+		$date_format = get_option( 'date_format' );
+		$post_args   = array(
+			'posts_per_page'      => $number,
+			'ignore_sticky_posts' => true,
+			'post_status'         => 'publish',
+			'no_found_rows'       => true,
+		);
 		?>
 
 
@@ -42,14 +46,24 @@ class unite_popular_posts_widget extends WP_Widget {
             <div class="tab-content">
                 <ul id="popular-posts" class="tab-pane active">
                     <?php
-                        $recent_posts = new WP_Query(array('showposts' => $number, 'ignore_sticky_posts' => 1, 'post_status' => 'publish', 'order'=> 'DESC', 'showposts' => $number, 'meta_key' => 'post_views_count', 'orderby' => 'meta_value'));
+						$recent_posts = new WP_Query(
+							array_merge(
+								$post_args,
+								array(
+									'meta_key' => 'post_views_count',
+									'orderby'  => 'meta_value_num',
+									'order'    => 'DESC',
+								)
+							)
+						);
+						update_post_thumbnail_cache( $recent_posts );
                     ?>
 
                     <?php while($recent_posts->have_posts()): $recent_posts->the_post(); ?>
                         <li>
                             <?php if ( has_post_thumbnail() ) : ?>
                             <a href="<?php echo esc_url(get_permalink()); ?>" class="tab-thumb thumbnail" rel="bookmark" title="<?php the_title_attribute(); ?>">
-                                <?php the_post_thumbnail('tab-small'); ?>
+                                <?php the_post_thumbnail( 'unite-tab-small' ); ?>
                             </a>
                             <?php endif; ?>
                             <div class="content">
@@ -67,14 +81,15 @@ class unite_popular_posts_widget extends WP_Widget {
                 <ul id="recent" class="tab-pane">
 
                     <?php
-                    $recent_posts = new WP_Query(array('showposts' => $number,'post_status' => 'publish', 'ignore_sticky_posts' => 1 ));
+					$recent_posts = new WP_Query( $post_args );
+					update_post_thumbnail_cache( $recent_posts );
                     ?>
 
                     <?php while($recent_posts->have_posts()): $recent_posts->the_post(); ?>
                         <li>
                             <?php if ( has_post_thumbnail() ) : ?>
                             <a href="<?php echo esc_url(get_permalink()); ?>" class="tab-thumb thumbnail" rel="bookmark" title="<?php the_title_attribute(); ?>">
-                                <?php the_post_thumbnail('tab-small'); ?>
+                                <?php the_post_thumbnail( 'unite-tab-small' ); ?>
                             </a>
                             <?php endif; ?>
                             <div class="content">
@@ -91,30 +106,30 @@ class unite_popular_posts_widget extends WP_Widget {
                 <ul id="messages" class="tab-pane">
 
                 <?php
-                $recent_comments = get_comments( array(
-                    'number'    => $number,
-                    'status'    => 'approve'
-                ) );
-                //var_dump($recent_comments);
-                ?>
-                <?php foreach($recent_comments as $comment) : ?>
-
-                    <li>
-                        <div class="content">
-                            <?php if ( $comment->comment_author ) { echo $comment->comment_author; } else { _e('Anonymous','unite'); } ?> <?php _e('on','unite'); ?>
-                            <a href="<?php echo esc_url(get_permalink($comment->comment_post_ID)); ?>" rel="bookmark" title="<?php echo esc_attr(get_the_title($comment->comment_post_ID)); ?>">
-                                <?php echo get_the_title($comment->comment_post_ID); ?>
-                            </a>
-                            <p>
-                            <?php echo substr( $comment->comment_content, 0, strrpos( substr( $comment->comment_content, 0, 60), ' ' ) );?>
-                            <?php if (strlen($comment->comment_content) > 60 ) {echo '(...)'; } ?>
-                            </p>
-                        </div>
-                    </li>
-
-
-                 <?php endforeach; ?>
-
+				$recent_comments = get_comments(
+					array(
+						'number'      => $number,
+						'status'      => 'approve',
+						'post_status' => 'publish',
+					)
+				);
+				foreach ( $recent_comments as $comment ) :
+					$comment_post = get_post( $comment->comment_post_ID );
+					if ( ! $comment_post || post_password_required( $comment_post ) ) {
+						continue;
+					}
+					?>
+					<li>
+						<div class="content">
+							<?php echo $comment->comment_author ? esc_html( $comment->comment_author ) : esc_html__( 'Anonymous', 'unite' ); ?>
+							<?php esc_html_e( 'on', 'unite' ); ?>
+							<a href="<?php echo esc_url( get_permalink( $comment_post ) ); ?>" rel="bookmark" title="<?php echo esc_attr( get_the_title( $comment_post ) ); ?>">
+								<?php echo esc_html( get_the_title( $comment_post ) ); ?>
+							</a>
+							<p><?php echo esc_html( wp_html_excerpt( $comment->comment_content, 60, '(...)' ) ); ?></p>
+						</div>
+					</li>
+				<?php endforeach; ?>
                 </ul>
                 </div>
             </div>

@@ -1,8 +1,10 @@
 == Unite ==
 Contributors: silkalns
 Theme URI: http://colorlib.com/wp/unite/
-Version: 2.1.2
-Tested up to: 7.1
+Version: 2.1.3
+Requires at least: 5.2
+Tested up to: 7.2
+Requires PHP: 7.4
 License: GNU General Public License v3.0
 License URI: http://www.gnu.org/licenses/gpl.html
 
@@ -71,6 +73,11 @@ Theme documentation is available on http://colorlib.com/wp/support/unite
  https://www.pexels.com/photo/landscape-nature-night-relaxation-36478/; Image used in screenshot.png
 
 == Changelog ==
+
+= 2.1.3 =
+* Restore keyboard focus for skip links and redirects for password protected posts. Show approved public comments and order popular posts numerically.
+* Load the theme script in the footer and use the registered thumbnail size in the posts widget.
+* Keep Bootstrap menus and tooltips working with jQuery 4. Loading remote modal content now requires an explicit JavaScript option.
 
 = 2.1.2 =
 * Fixed the heart on the section divider and the comment icon in the tabbed widget drawing as empty boxes. Both still named the Font Awesome 4 family, which the theme stopped shipping in 2.1.0

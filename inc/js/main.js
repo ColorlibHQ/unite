@@ -1,4 +1,3 @@
-// first set the body to hide and show everything when fully loaded
 jQuery(document).ready(function(){
 
 	// here for each comment reply link of WordPress
@@ -21,9 +20,6 @@ jQuery(document).ready(function(){
 	jQuery( '.postform' ).addClass( 'form-control' );
 
 	jQuery( 'table#wp-calendar' ).addClass( 'table table-striped');
-
-	jQuery(document.body).show();
-
 });
 
 // Skip link focus fix
@@ -32,16 +28,16 @@ jQuery(document).ready(function(){
 	    is_opera  = navigator.userAgent.toLowerCase().indexOf( 'opera' )  > -1,
 	    is_ie     = navigator.userAgent.toLowerCase().indexOf( 'msie' )   > -1;
 
-	if ( ( is_webkit || is_opera || is_ie ) && 'undefined' !== typeof( document.getElementById ) ) {
-		var eventMethod = ( window.addEventListener ) ? 'addEventListener' : 'attachEvent';
-		window[ eventMethod ]( 'hashchange', function() {
+	if ( ( is_webkit || is_opera || is_ie ) && document.getElementById && window.addEventListener ) {
+		window.addEventListener( 'hashchange', function() {
 			var element = document.getElementById( location.hash.substring( 1 ) );
 
 			if ( element ) {
-				if ( ! /^(?:a|select|input|button|textarea)$/i.test( element.tagName ) )
+				if ( ! /^(?:a|select|input|button|textarea)$/i.test( element.tagName ) ) {
 					element.tabIndex = -1;
+				}
 
-				element.trigger('focus');
+				element.focus();
 			}
 		}, false );
 	}

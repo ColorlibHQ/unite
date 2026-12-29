@@ -177,9 +177,9 @@ function unite_scripts() {
 
 	wp_enqueue_style( 'unite-style', get_stylesheet_uri() );
 
-	wp_enqueue_script( 'bootstrap', get_template_directory_uri() . '/inc/js/bootstrap.min.js', array( 'jquery' ), '3.4.1', true );
+	wp_enqueue_script( 'bootstrap', get_template_directory_uri() . '/inc/js/bootstrap.min.js', array( 'jquery' ), '3.4.1-unite.1', true );
 
-	wp_enqueue_script( 'unite-functions', get_template_directory_uri() . '/inc/js/main.min.js', array('jquery') );
+	wp_enqueue_script( 'unite-functions', get_template_directory_uri() . '/inc/js/main.min.js', array( 'jquery' ), wp_get_theme( get_template() )->get( 'Version' ), true );
 
 	if ( is_singular() && comments_open() && get_option( 'thread_comments' ) ) {
 		wp_enqueue_script( 'comment-reply' );
