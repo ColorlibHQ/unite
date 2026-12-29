@@ -1,19 +1,19 @@
 == Unite ==
 Contributors: silkalns
 Theme URI: http://colorlib.com/wp/unite/
-Version: 2.1.3
+Version: 2.1.4
 Requires at least: 5.2
 Tested up to: 7.2
 Requires PHP: 7.4
-License: GNU General Public License v3.0
-License URI: http://www.gnu.org/licenses/gpl.html
+License: GNU General Public License v2 or later
+License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
 == Copyright notice ==
 
 * Author: Aigars Silkalns
 * Author URI: http://colorlib.com/wp/
-* License: GNU General Public License v3.0
-* License URI: http://www.gnu.org/licenses/gpl.html
+* License: GNU General Public License v2 or later
+* License URI: http://www.gnu.org/licenses/gpl-2.0.html
 * Unite theme, Copyright 2014-2015 http://colorlib.com
 * Unite WordPress theme is distributed under the terms of the GNU GPL
 * Unite is based on Underscores http://underscores.me/, (C) 2012-2015 Automattic, Inc.
@@ -21,17 +21,17 @@ License URI: http://www.gnu.org/licenses/gpl.html
 
 == Resources ==
 
-* CPT Bootstrap Carousel licensed under the GPLv2 license (http://www.gnu.org/licenses/gpl-2.0.html)
-* FontAwesome (http://fontawesome.io) licensed under the SIL OFL 1.1 http://scripts.sil.org/OFL)
-* TGM Plugin Activation library (https://github.com/thomasgriffin/TGM-Plugin-Activation) licensed under GNU General Public License v2.0 or later
-* WP-Bootstrap-NavWalker licensed under the GPLv2 license (http://www.gnu.org/licenses/gpl-2.0.html)
-* [respond.js](https://github.com/scottjehl/Respond) by Scott Jehl licensed under the MIT license
-* [html5shiv.js](https://github.com/aFarkas/html5shiv) by Alexander Farkas licensed under a dual license system (MIT or GPL version 2)
+* Bootstrap 3.4.1 by Twitter and the Bootstrap authors, MIT. Includes local JavaScript fixes and the bundled Glyphicons Halflings font by GLYPHICONS. https://getbootstrap.com/docs/3.4/
+* normalize.css 3.0.3 by Nicolas Gallagher and Jonathan Neal, MIT (included in Bootstrap CSS). https://github.com/necolas/normalize.css
+* Font Awesome Free 7.3.1 by Fonticons, Inc. CSS under MIT and fonts under SIL OFL 1.1. https://fontawesome.com/license/free
+* TGM Plugin Activation 2.6.1 by Thomas Griffin and contributors, GPLv2 or later. https://github.com/TGMPA/TGM-Plugin-Activation
+* WP Bootstrap Navwalker 2.0.4 by Edward McIntyre, GPLv2 or later. https://github.com/wp-bootstrap/wp-bootstrap-navwalker
+* CPT Bootstrap Carousel is an optional plugin distributed separately. https://wordpress.org/plugins/cpt-bootstrap-carousel/
 
 
 == Description ==
 
-Unite is a clean, modern and fully responsive WordPress wedding theme built using Bootstrap 3 which makes it optimized for tablets and mobile. It is a highly customizable theme with unlimited color variations that can be tweaked via simple yet powerful Theme Options. Theme has a built-in Popular Posts Widget, Infinite Scroll (powered by Jatpack) and translation support. It's now available in German and French. Theme features fancy image slider, SEO friendly structure, logo support, social links and widgetized homepage.  This theme was built to be used for wedding related websites but can be tweaked to be used as any other image-centric blog such as travel. Unite theme now supports WooCommerce to create your own eStore.
+Unite is a clean, modern and fully responsive WordPress wedding theme built using Bootstrap 3 which makes it optimized for tablets and mobile. It is a highly customizable theme with unlimited color variations that can be tweaked via simple yet powerful Theme Options. Theme has a built-in Popular Posts Widget, Infinite Scroll (powered by Jetpack) and translation support. It's now available in German and French. Theme features fancy image slider, SEO friendly structure, logo support, social links and widgetized homepage.  This theme was built to be used for wedding related websites but can be tweaked to be used as any other image-centric blog such as travel. Unite theme now supports WooCommerce to create your own eStore.
 
 For questions, comments or bug reports, visit Colorlib support forum (http://colorlib.com/wp/forums).
 
@@ -68,11 +68,15 @@ Theme documentation is available on http://colorlib.com/wp/support/unite
 
 
 = Images bundled with the theme =
-* screenshot.png - Screenshot of the theme by Colorlib
-* landscape-nature-night-relaxation-36478 by Pixababy
- https://www.pexels.com/photo/landscape-nature-night-relaxation-36478/; Image used in screenshot.png
+* screenshot.jpg - Screenshot of the theme by Colorlib
+* Photo in screenshot.jpg from Pexels, image 36478, CC0. https://www.pexels.com/photo/pink-flowers-near-mountain-covered-by-snow-36478/
 
 == Changelog ==
+
+= 2.1.4 =
+* Fix saving body font size, family and weight in the Customizer on PHP 8. Give the font and color controls clear labels.
+* Keep existing typography and other theme settings when changing just one field. Choose Theme default to inherit the stylesheet. Unset fields now look the same in the preview and on the site.
+* Align the readme with the existing GPLv2 or later theme header and refresh bundled resource credits.
 
 = 2.1.3 =
 * Restore keyboard focus for skip links and redirects for password protected posts. Show approved public comments and order popular posts numerically.

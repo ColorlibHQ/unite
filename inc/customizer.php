@@ -102,53 +102,50 @@ function unite_customizer( $wp_customize ) {
             'priority' => 31,
             'panel' => 'unite_main_options'
         ));
-            // Typography Defaults
-            $typography_defaults = array(
-                    'size'  => '14px',
-                    'face'  => 'helvetica-neue',
-                    'style' => 'normal',
-                    'color' => '#6B6B6B'
-            );
-            // Typography Options
+            // Empty values inherit the stylesheet in both the preview and the public view.
+            $inherit = array( '' => __( 'Theme default', 'unite' ) );
             $typography_options = Unite_Helper::get_typography_options();
             $wp_customize->add_setting('unite[main_body_typography][size]', array(
-                'default' => $typography_defaults['size'],
+                'default' => '',
                 'type' => 'option',
                 'sanitize_callback' => 'unite_sanitize_typo_size'
             ));
             $wp_customize->add_control('unite[main_body_typography][size]', array(
                 'label' => __('Main Body Text', 'unite'),
-                'description' => __('Used in p tags', 'unite'),
+                'description' => __( 'Font size for post and page content.', 'unite' ),
                 'section' => 'unite_typography_options',
                 'type'    => 'select',
-                'choices'    => $typography_options['sizes']
+                'choices'    => $inherit + $typography_options['sizes']
             ));
             $wp_customize->add_setting('unite[main_body_typography][face]', array(
-                'default' => $typography_defaults['face'],
+                'default' => '',
                 'type' => 'option',
                 'sanitize_callback' => 'unite_sanitize_typo_face'
             ));
             $wp_customize->add_control('unite[main_body_typography][face]', array(
+                'label' => __( 'Body Font Family', 'unite' ),
                 'section' => 'unite_typography_options',
                 'type'    => 'select',
-                'choices'    => $typography_options['faces']
+                'choices'    => $inherit + $typography_options['faces']
             ));
             $wp_customize->add_setting('unite[main_body_typography][style]', array(
-                'default' => $typography_defaults['style'],
+                'default' => '',
                 'type' => 'option',
                 'sanitize_callback' => 'unite_sanitize_typo_style'
             ));
             $wp_customize->add_control('unite[main_body_typography][style]', array(
+                'label' => __( 'Body Font Weight', 'unite' ),
                 'section' => 'unite_typography_options',
                 'type'    => 'select',
-                'choices'    => $typography_options['styles']
+                'choices'    => $inherit + $typography_options['styles']
             ));
             $wp_customize->add_setting('unite[main_body_typography][color]', array(
-                'default' => $typography_defaults['color'],
+                'default' => '',
                 'type'  => 'option',
                 'sanitize_callback' => 'unite_sanitize_hexcolor'
             ));
             $wp_customize->add_control(new WP_Customize_Color_Control($wp_customize, 'unite[main_body_typography][color]', array(
+                'label' => __( 'Body Text Color', 'unite' ),
                 'section' => 'unite_typography_options',
             )));
 
@@ -362,6 +359,10 @@ function unite_sanitize_checkbox( $input ) {
  * @package Unite
  */
 function unite_sanitize_hexcolor($color) {
+	if ( ! is_string( $color ) ) {
+		return '';
+	}
+
     $unhashed = sanitize_hex_color_no_hash( $color );
 
     if ( $unhashed ) {
@@ -446,36 +447,29 @@ function unite_sanitize_layout( $input ) {
  * @package Unite
  */
 function unite_sanitize_typo_size( $input ) {
-    global $typography_options,$typography_defaults;
-    if ( array_key_exists( $input, $typography_options['sizes'] ) ) {
-        return $input;
-    } else {
-        return $typography_defaults['size'];
-    }
+	// Early versions used the unitless key 18 for the 18px menu item.
+	if ( '18' === $input || 18 === $input ) {
+		return '18px';
+	}
+
+	$options = Unite_Helper::get_typography_options();
+	return is_string( $input ) && isset( $options['sizes'][ $input ] ) ? $input : '';
 }
 /**
  * Adds sanitization callback function: Typography Face
  * @package Unite
  */
 function unite_sanitize_typo_face( $input ) {
-    global $typography_options,$typography_defaults;
-    if ( array_key_exists( $input, $typography_options['faces'] ) ) {
-        return $input;
-    } else {
-        return $typography_defaults['face'];
-    }
+	$options = Unite_Helper::get_typography_options();
+	return is_string( $input ) && isset( $options['faces'][ $input ] ) ? $input : '';
 }
 /**
  * Adds sanitization callback function: Typography Style
  * @package Unite
  */
 function unite_sanitize_typo_style( $input ) {
-    global $typography_options,$typography_defaults;
-    if ( array_key_exists( $input, $typography_options['styles'] ) ) {
-        return $input;
-    } else {
-        return $typography_defaults['style'];
-    }
+	$options = Unite_Helper::get_typography_options();
+	return is_string( $input ) && isset( $options['styles'][ $input ] ) ? $input : '';
 }
 
 /**

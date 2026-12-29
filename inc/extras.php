@@ -291,10 +291,28 @@ if ( ! function_exists( 'get_unite_theme_options' ) )  {
       if ( unite_css_color( 'social_color' )) {
         echo '.social-icons li a {color: '.unite_css_color( 'social_color' ).' !important;}';
       }
-      $typography = unite_get_option('main_body_typography');
-      if ( $typography ) {
-        echo '.entry-content {font-family: ' . esc_attr( $typography['face'] ) . '; font-size:' . esc_attr( $typography['size'] ) . '; font-weight: ' . esc_attr( $typography['style'] ) . '; color:' . unite_sanitize_css_color( $typography['color'] ) . ';}';
-      }
+		// A partial save should leave every unset property to the stylesheet.
+		$typography = unite_get_option( 'main_body_typography' );
+		if ( is_array( $typography ) && $typography ) {
+			$rules = '';
+			// Older settings may include a font stack or a size outside today's menu.
+			if ( isset( $typography['face'] ) && is_string( $typography['face'] ) && preg_match( '/^[\p{L}\p{N} ,_-]+$/uD', $typography['face'] ) ) {
+				$rules .= 'font-family: ' . $typography['face'] . ';';
+			}
+			if ( isset( $typography['size'] ) && is_string( $typography['size'] ) && preg_match( '/^(?:[0-9]*\.)?[0-9]+(?:px|pt|r?em|%)$/iD', $typography['size'] ) ) {
+				$rules .= ' font-size:' . $typography['size'] . ';';
+			}
+			if ( isset( $typography['style'] ) && is_string( $typography['style'] ) && preg_match( '/^(normal|bold|bolder|lighter|[1-9]00)$/iD', $typography['style'] ) ) {
+				$rules .= ' font-weight: ' . $typography['style'] . ';';
+			}
+			$color = isset( $typography['color'] ) ? unite_sanitize_css_color( $typography['color'] ) : '';
+			if ( '' !== $color ) {
+				$rules .= ' color:' . $color . ';';
+			}
+			if ( '' !== $rules ) {
+				echo '.entry-content {' . esc_html( $rules ) . '}';
+			}
+		}
       if ( unite_get_option('custom_css')) {
         /*
        * html_entity_decode() used to run here, which turned an escaped
